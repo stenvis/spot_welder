@@ -3,23 +3,23 @@
 
 #include <avr/pgmspace.h>
 
-void oled_cmd(uint8_t addr, uint8_t cmd) {
+void oled_cmd(uint8_t cmd) {
     soft_i2c_start();
-    soft_i2c_write(addr);
+    soft_i2c_write(OLED_ADDR);
     soft_i2c_write(0x00); /* command */
     soft_i2c_write(cmd);
     soft_i2c_stop();
 }
 
-void oled_data(uint8_t addr, uint8_t data) {
+void oled_data(uint8_t data) {
     soft_i2c_start();
-    soft_i2c_write(addr);
+    soft_i2c_write(OLED_ADDR);
     soft_i2c_write(0x40); /* data */
     soft_i2c_write(data);
     soft_i2c_stop();
 }
 
-void oled_init(uint8_t addr) {
+void oled_init(void) {
     static const uint8_t cmds[] PROGMEM = {
         0xAE,       /* Display OFF */
         0xD5, 0x80, /* Clock Divide Ratio */
@@ -40,21 +40,21 @@ void oled_init(uint8_t addr) {
     };
 
     for (uint8_t i = 0; i < sizeof(cmds); i++) {
-        oled_cmd(addr, pgm_read_byte(&cmds[i]));
+        oled_cmd(pgm_read_byte(&cmds[i]));
     }
 }
 
-void oled_set_cursor(uint8_t addr, uint8_t page, uint8_t col) {
-    oled_cmd(addr, 0xB0 + (page & 0x07));
-    oled_cmd(addr, 0x00 + (col & 0x0F));
-    oled_cmd(addr, 0x10 + ((col >> 4) & 0x0F));
+void oled_set_cursor(uint8_t page, uint8_t col) {
+    oled_cmd(0xB0 + (page & 0x07));
+    oled_cmd(0x00 + (col & 0x0F));
+    oled_cmd(0x10 + ((col >> 4) & 0x0F));
 }
 
-void oled_clear(uint8_t addr) {
+void oled_clear(void) {
     for (uint8_t page = 0; page < 4; page++) {
-        oled_set_cursor(addr, page, 0);
+        oled_set_cursor(page, 0);
         for (uint8_t col = 0; col < 128; col++) {
-            oled_data(addr, 0x00);
+            oled_data(0x00);
         }
     }
 }

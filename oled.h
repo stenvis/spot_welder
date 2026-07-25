@@ -3,10 +3,13 @@
 
 #include <stdint.h>
 
-void oled_cmd(uint8_t addr, uint8_t cmd);
-void oled_data(uint8_t addr, uint8_t data);
-void oled_init(uint8_t addr);
-void oled_set_cursor(uint8_t addr, uint8_t page, uint8_t col);
-void oled_clear(uint8_t addr);
+/* 7-bit I2C address shifted left (SSD1306 SA0 = 0 → 0x78) */
+#define OLED_ADDR 0x78
+
+void oled_cmd(uint8_t cmd);
+void oled_data(uint8_t data);
+void oled_init(void);
+void oled_set_cursor(uint8_t page, uint8_t col);
+void oled_clear(void);
 
 #endif

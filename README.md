@@ -2,7 +2,7 @@
 
 Firmware for a spot welder controller based on **ATmega8**.
 
-The repository currently contains a test firmware: software I2C, initialization of two OLED SSD1306 displays (128×32), and a status LED on `PB0`.
+The repository currently contains a test firmware: software I2C, one OLED SSD1306 (128×32), and a status LED on `PB0`.
 
 ---
 
@@ -13,7 +13,7 @@ The repository currently contains a test firmware: software I2C, initialization 
 | MCU | ATmega8 |
 | Clock | 1 MHz (`F_CPU`) |
 | Programmer | USBasp |
-| Displays | 2× OLED SSD1306 128×32 (I2C) |
+| Display | 1× OLED SSD1306 128×32 (I2C, addr `0x78`) |
 | Indicator | LED on `PB0` (pin 14) |
 
 ### I2C pinout
@@ -22,8 +22,6 @@ The repository currently contains a test firmware: software I2C, initialization 
 |---|---|
 | SDA | `PC4` |
 | SCL | `PC5` |
-
-Display addresses in firmware: `0x78` and `0x7C`.
 
 ---
 
