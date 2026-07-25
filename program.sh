@@ -4,7 +4,7 @@ set -e
 
 MCU="atmega8"
 PROGRAMMER="usbasp"
-SRCS="blink.c soft_i2c.c oled.c oled_text.c"
+SRCS="blink.c soft_i2c.c oled.c oled_text.c adc.c"
 
 echo "🔧 Compiling..."
 
