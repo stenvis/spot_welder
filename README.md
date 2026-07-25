@@ -2,7 +2,7 @@
 
 Firmware for a spot welder controller based on **ATmega8**.
 
-The repository currently contains a test firmware: software I2C, one OLED SSD1306 (128×32), a potentiometer on ADC0 for 0..100 ms, and a status LED on `PB0`.
+The repository currently contains a test firmware: software I2C, one OLED SSD1306 (128×32), a potentiometer on ADC0 for 0..1000 ms LED blink timing, and a status LED on `PB0`.
 
 ---
 
