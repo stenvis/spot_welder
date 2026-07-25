@@ -9,4 +9,7 @@ void adc_init(void);
 /* Blocking single conversion on ADC0, returns 0..1023. */
 uint16_t adc_read(void);
 
+/* Average of 16 consecutive conversions (noise filter). */
+uint16_t adc_read_smooth(void);
+
 #endif

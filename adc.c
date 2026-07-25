@@ -2,6 +2,8 @@
 
 #include <avr/io.h>
 
+#define ADC_SMOOTH_SAMPLES 16U
+
 void adc_init(void) {
     /* AVCC as reference, channel ADC0 (PC0). */
     ADMUX = (1 << REFS0);
@@ -19,4 +21,14 @@ uint16_t adc_read(void) {
         /* wait */
     }
     return ADC;
+}
+
+uint16_t adc_read_smooth(void) {
+    uint32_t sum = 0;
+
+    for (uint8_t i = 0; i < ADC_SMOOTH_SAMPLES; i++) {
+        sum += adc_read();
+    }
+
+    return (uint16_t)(sum / ADC_SMOOTH_SAMPLES);
 }
