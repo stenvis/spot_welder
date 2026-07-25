@@ -72,21 +72,3 @@ avrdude -c usbasp -p m8 -B 10 -U flash:w:blink.hex:i
 ```
 
 ---
-
-## Repository layout
-
-```
-.
-├── blink.c        # firmware (I2C + OLED + LED)
-├── program.sh     # build and flash
-├── .gitignore
-└── README.md
-```
-
-Build artifacts (`blink.elf`, `blink.hex`) are gitignored.
-
----
-
-## License
-
-See the repository / author’s terms.
