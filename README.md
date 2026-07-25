@@ -28,7 +28,7 @@ The repository currently contains a test firmware: software I2C, one OLED SSD130
 
 - `AVCC` (pin 20) must be tied to +5V
 - `AREF` (pin 21): 100 nF to GND recommended (or leave open)
-- ADC maps 0..1023 → pulse display `0..100 MS`
+- ADC maps 0..1023 → `0..1000 MS` (LED blink interval on `PB0`)
 
 ---
 
@@ -37,8 +37,8 @@ The repository currently contains a test firmware: software I2C, one OLED SSD130
 - Software (bit-bang) I2C
 - OLED SSD1306 init in Page Addressing Mode
 - Screen clear, cursor, simple 8×8 glyphs
-- Potentiometer on ADC0 mapped to 0..100 ms on the display
-- Blinking LED as MCU activity indicator
+- Potentiometer on ADC0 mapped to 0..1000 ms
+- LED on `PB0` blinks with that interval (off at 0)
 
 Planned: **Pin Change Interrupt (PCINT)** and Idle / Power-down sleep modes.
 
