@@ -1,20 +1,21 @@
 #!/bin/bash
 
-set -e  # зупиняє скрипт якщо є помилка
+set -e
 
 MCU="atmega8"
 PROGRAMMER="usbasp"
+SRCS="blink.c soft_i2c.c oled.c oled_text.c"
 
-echo "🔧 Компіляція..."
+echo "🔧 Compiling..."
 
-avr-gcc -mmcu=$MCU -DF_CPU=1000000UL -Os -o blink.elf blink.c
+avr-gcc -mmcu=$MCU -DF_CPU=1000000UL -Os -o blink.elf $SRCS
 
-echo "🔄 Конвертація в HEX..."
+echo "🔄 Converting to HEX..."
 
 avr-objcopy -O ihex blink.elf blink.hex
 
-echo "🚀 Прошивка..."
+echo "🚀 Flashing..."
 
 avrdude -c $PROGRAMMER -p m8 -B 10 -U flash:w:blink.hex:i
 
-echo "✅ Готово!"
+echo "✅ Done!"

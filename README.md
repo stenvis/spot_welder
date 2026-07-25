@@ -66,9 +66,25 @@ It compiles, converts to HEX, and flashes via USBasp.
 Or manually:
 
 ```bash
-avr-gcc -mmcu=atmega8 -DF_CPU=1000000UL -Os -o blink.elf blink.c
+avr-gcc -mmcu=atmega8 -DF_CPU=1000000UL -Os -o blink.elf \
+  blink.c soft_i2c.c oled.c oled_text.c
 avr-objcopy -O ihex blink.elf blink.hex
 avrdude -c usbasp -p m8 -B 10 -U flash:w:blink.hex:i
 ```
 
 ---
+
+## Repository layout
+
+```
+.
+├── blink.c          # app entry (LED + demo screen)
+├── soft_i2c.c/.h    # software I2C
+├── oled.c/.h        # SSD1306 primitives
+├── oled_text.c/.h   # 8x8 font and text drawing
+├── program.sh       # build and flash
+├── .gitignore
+└── README.md
+```
+
+Build artifacts (`blink.elf`, `blink.hex`) are gitignored.
