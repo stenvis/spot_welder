@@ -1,51 +1,51 @@
 # Spot Welder
 
-Прошивка контролера точкового зварювання на **ATmega8**.
+Firmware for a spot welder controller based on **ATmega8**.
 
-Наразі в репозиторії — тестова прошивка: програмний I2C, ініціалізація двох OLED SSD1306 (128×32) і індикація роботи світлодіодом на `PB0`.
+The repository currently contains a test firmware: software I2C, initialization of two OLED SSD1306 displays (128×32), and a status LED on `PB0`.
 
 ---
 
-## Апаратна частина
+## Hardware
 
-| Параметр | Значення |
+| Parameter | Value |
 |---|---|
-| МК | ATmega8 |
-| Тактова частота | 1 МГц (`F_CPU`) |
-| Програматор | USBasp |
-| Дисплеї | 2× OLED SSD1306 128×32 (I2C) |
-| Індикатор | LED на `PB0` (pin 14) |
+| MCU | ATmega8 |
+| Clock | 1 MHz (`F_CPU`) |
+| Programmer | USBasp |
+| Displays | 2× OLED SSD1306 128×32 (I2C) |
+| Indicator | LED on `PB0` (pin 14) |
 
-### Розпіновка I2C
+### I2C pinout
 
-| Сигнал | Пін МК |
+| Signal | MCU pin |
 |---|---|
 | SDA | `PC4` |
 | SCL | `PC5` |
 
-Адреси дисплеїв у прошивці: `0x78` та `0x7C`.
+Display addresses in firmware: `0x78` and `0x7C`.
 
 ---
 
-## Можливості
+## Features
 
-- програмний (bit-bang) I2C
-- ініціалізація OLED SSD1306 у Page Addressing Mode
-- очистка екрана, курсор, прості гліфи 8×8
-- мигання LED як індикатор роботи МК
+- Software (bit-bang) I2C
+- OLED SSD1306 init in Page Addressing Mode
+- Screen clear, cursor, simple 8×8 glyphs
+- Blinking LED as MCU activity indicator
 
-Планується: **Pin Change Interrupt (PCINT)** і режими сну Idle / Power-down.
+Planned: **Pin Change Interrupt (PCINT)** and Idle / Power-down sleep modes.
 
 ---
 
-## Вимоги
+## Requirements
 
 - [avr-gcc](https://gcc.gnu.org/wiki/avr-gcc)
 - avr-libc
 - avrdude
-- програматор USBasp
+- USBasp programmer
 
-На Debian / Ubuntu:
+On Debian / Ubuntu:
 
 ```bash
 sudo apt install gcc-avr avr-libc avrdude
@@ -53,17 +53,17 @@ sudo apt install gcc-avr avr-libc avrdude
 
 ---
 
-## Збірка та прошивка
+## Build and flash
 
-Швидкий спосіб — скрипт:
+Quick way — use the script:
 
 ```bash
 ./program.sh
 ```
 
-Він виконує компіляцію, конвертацію в HEX і прошивку через USBasp.
+It compiles, converts to HEX, and flashes via USBasp.
 
-Або вручну:
+Or manually:
 
 ```bash
 avr-gcc -mmcu=atmega8 -DF_CPU=1000000UL -Os -o blink.elf blink.c
@@ -73,20 +73,20 @@ avrdude -c usbasp -p m8 -B 10 -U flash:w:blink.hex:i
 
 ---
 
-## Структура репозиторію
+## Repository layout
 
 ```
 .
-├── blink.c        # прошивка (I2C + OLED + LED)
-├── program.sh     # збірка та прошивка
+├── blink.c        # firmware (I2C + OLED + LED)
+├── program.sh     # build and flash
 ├── .gitignore
 └── README.md
 ```
 
-Артефакти збірки (`blink.elf`, `blink.hex`) у git не потрапляють.
+Build artifacts (`blink.elf`, `blink.hex`) are gitignored.
 
 ---
 
-## Ліцензія
+## License
 
-Див. репозиторій / домовленість автора.
+See the repository / author’s terms.
