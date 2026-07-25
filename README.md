@@ -37,7 +37,7 @@ The repository currently contains a test firmware: software I2C, one OLED SSD130
 - Software (bit-bang) I2C
 - OLED SSD1306 init in Page Addressing Mode
 - Screen clear, cursor, simple 8×8 glyphs
-- Potentiometer on ADC0 mapped to 0..1000 ms
+- Potentiometer on ADC0 mapped to 0..1000 ms (16-sample average + hysteresis)
 - LED on `PB0` blinks with that interval (off at 0)
 
 Planned: **Pin Change Interrupt (PCINT)** and Idle / Power-down sleep modes.
